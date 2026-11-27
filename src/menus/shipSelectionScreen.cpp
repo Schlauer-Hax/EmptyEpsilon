@@ -135,6 +135,9 @@ public:
 
 ShipSelectionScreen::ShipSelectionScreen()
 {
+#ifdef EE_TVOS
+    enableRemoteNavigation("PLAYER_SHIP_LIST", "DISCONNECT");
+#endif
     new GuiOverlay(this, "", GuiTheme::getColor("background"));
     (new GuiOverlay(this, "", glm::u8vec4{255,255,255,255}))->setTextureTiledThemed("background.crosses");
 
@@ -783,7 +786,7 @@ CrewPositionSelection::CrewPositionSelection(GuiContainer* owner, string id, int
 
     // 3D screens panel
     // Main screen button
-    main_screen_button = new GuiToggleButton(space_screens_panel, "", tr("Main screen"), [this](bool value) {
+    main_screen_button = new GuiToggleButton(space_screens_panel, "MAIN_SCREEN", tr("Main screen"), [this](bool value) {
         my_player_info->commandSetMainScreen(window_index, value);
         unselectSingleOptions();
     });

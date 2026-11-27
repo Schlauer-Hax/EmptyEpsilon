@@ -53,7 +53,7 @@ if(CMAKE_GENERATOR STREQUAL "Xcode")
     set(apple_assets "${CMAKE_CURRENT_BINARY_DIR}/AppleAssets.xcassets")
     set_property(DIRECTORY APPEND PROPERTY CMAKE_CONFIGURE_DEPENDS
         apple/generate-assets.swift resources/logo_icon.png resources/logo_full.png)
-    execute_process(COMMAND xcrun swift -module-cache-path "${CMAKE_CURRENT_BINARY_DIR}/SwiftModuleCache"
+    execute_process(COMMAND xcrun --sdk macosx swift -module-cache-path "${CMAKE_CURRENT_BINARY_DIR}/SwiftModuleCache"
         "${CMAKE_CURRENT_SOURCE_DIR}/apple/generate-assets.swift"
         "${CMAKE_CURRENT_SOURCE_DIR}/resources" "${apple_assets}" "${CMAKE_SYSTEM_NAME}"
         COMMAND_ERROR_IS_FATAL ANY)
@@ -87,7 +87,7 @@ add_custom_command(TARGET EmptyEpsilon POST_BUILD
 if(BUILD_TESTING)
     if(EE_APPLE_TESTFLIGHT)
         # Build the desktop tests with the archive, reusing its compiled libraries.
-        add_dependencies(EmptyEpsilon camera_state_test progress_slider_test)
+        add_dependencies(EmptyEpsilon camera_state_test progress_slider_test remote_navigation_test)
     endif()
     find_package(Python3 COMPONENTS Interpreter REQUIRED)
     add_test(NAME apple_bundle COMMAND ${Python3_EXECUTABLE}

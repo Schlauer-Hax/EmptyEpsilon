@@ -108,6 +108,7 @@ int main(int argc, char** argv)
 #ifdef EE_TVOS
     SDL_SetHint(SDL_HINT_TV_REMOTE_AS_JOYSTICK, "0");
     SDL_SetHint(SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS, "0");
+    SDL_SetHint(SDL_HINT_RETURN_KEY_HIDES_IME, "1");
 #endif
     new Engine();
     initSystemsAndComponents();

@@ -84,7 +84,7 @@ jobs:
             "$RUNNER_TEMP/EmptyEpsilon.xcarchive/Products/Applications/EmptyEpsilon.app" "$PLATFORM" Xcode
       - name: Run Mac tests
         if: matrix.platform == 'MacOSX'
-        run: ctest --test-dir "_build_$TARGET" -C Release --output-on-failure -R '^(camera_state|progress_slider)$'
+        run: ctest --test-dir "_build_$TARGET" -C Release --output-on-failure -R '^(camera_state|progress_slider|remote_navigation)$'
       - name: Package build artifacts
         if: always()
         run: |

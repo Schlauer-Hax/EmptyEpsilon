@@ -6,6 +6,7 @@ class GuiScrollbar;
 
 class GuiListbox : public GuiEntryList
 {
+    int remote_index = -1;
 protected:
     float text_size;
     float button_height;
@@ -24,6 +25,9 @@ public:
     GuiListbox* setButtonHeight(float height);
 
     GuiListbox* scrollTo(int index);
+    bool moveRemoteSelection(int direction);
+    void activateRemoteSelection();
+    sp::Rect getRemoteSelectionRect() const;
 
     virtual void onDraw(sp::RenderTarget& renderer) override;
     virtual bool onMouseDown(sp::io::Pointer::Button button, glm::vec2 position, sp::io::Pointer::ID id) override;

@@ -42,6 +42,9 @@ namespace
 
 ServerBrowserMenu::ServerBrowserMenu(std::optional<GameClient::DisconnectReason> last_attempt /* = {} */)
 {
+#ifdef EE_TVOS
+    enableRemoteNavigation("IP", "BACK");
+#endif
     scanner = new ServerScanner(VERSION_NUMBER);
     scanner->scanLocalNetwork();
     scanner->scanMasterServer(PreferencesManager::get("registry_list_url", "http://daid.eu/ee/list.php"));

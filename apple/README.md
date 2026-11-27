@@ -1,8 +1,33 @@
 # Apple builds and TestFlight
 
 These experimental ports use the existing Empty Epsilon menus and station screens.
-On Apple TV, connect to a server and select its main screen. Text fields use SDL's
-system keyboard when focused. Remote-specific navigation is not implemented.
+On Apple TV, the remote supports the menus for connecting to a server and joining
+its main screen. Text fields use SDL's system keyboard when activated.
+
+## Apple TV remote
+
+- Press or swipe Up/Down/Left/Right to move the yellow highlight.
+- Press Select to activate a button, choose a list entry, or open a text field.
+  Highlighting a text field alone does not open the keyboard. New text replaces
+  its previous value; dismissing without typing keeps the old value.
+- In server and ship lists, Up/Down scroll through entries; Select commits the
+  highlighted entry. Left/Right, or Up/Down at the list ends, leave the list.
+- Menu/Back returns to the previous menu or cancels the current dialog. While
+  editing, the native keyboard handles dismissal; Select can reopen the field.
+
+Choose **Start client**, select a discovered server or enter its IP address
+(optionally `host:port`), then **Connect**. Enter a server password if prompted.
+Select a ship, choose **Join ship** (or select it again), enter its control code
+if needed, and select **Main screen**, then **Ready**. Menu/Back from the main
+screen returns to ship selection. The host must already be running a scenario
+with a player ship. Remote support for hosting, options, tutorials, and crew
+station controls is outside this flow.
+
+The remote navigation regression test runs on the host with the other GUI tests
+and in the Mac job of the Apple builds workflow. It covers directional selection,
+disabled/hidden/deleted controls, modal dialogs, long lists, text replacement,
+and the Main screen/Ready toggle. Physical remote and native keyboard handoff
+still require an Apple TV check; these host tests do not exercise UIKit or networking.
 
 Requirements: macOS, Xcode with the iOS/tvOS SDKs, CMake 3.24+, Git, and Python 3.
 Simulator presets target Apple Silicon Macs. The deployment target is iOS/tvOS 15.
@@ -146,7 +171,8 @@ voice chat, and serial bridge hardware. Preferences and user resources live insi
 the app's container. The standalone DMG is made from a copy of the same compiled
 app, re-signed without the sandbox so it keeps the regular desktop permissions and
 configuration location. The original archive stays sandboxed for TestFlight.
-The camera and slider tests are built alongside the Mac archive and run before upload.
+The camera, slider, and remote navigation tests are built alongside the Mac archive
+and run before upload.
 The Mac privacy manifest also covers SDL's application-local Cocoa preferences.
 See Apple's [sandbox entitlements](https://developer.apple.com/library/archive/documentation/Miscellaneous/Reference/EntitlementKeyReference/Chapters/EnablingAppSandbox.html).
 
@@ -174,10 +200,12 @@ joins a ship, and displays its main screen. The name and address fields open the
 native keyboard; typing, dismissal, reopening the same field, and saving the player
 name across relaunch have been checked. Background/resume also works.
 
-The custom game controls expose no native accessibility elements, so tvOS XCTest
-cannot click them. These menu clicks were injected through SDL using LLDB; the
-native keyboard was driven with XCTest typing and remote buttons. Physical remote
-and pointer navigation, accessibility, and physical devices remain unverified.
+Those simulator checks predate remote navigation: the custom game controls expose
+no native accessibility elements, so menu clicks were injected through SDL using
+LLDB, and the native keyboard was driven with XCTest typing and remote buttons.
+The remote navigation change is covered by host regression tests and tvOS builds;
+the available Device tool does not expose tvOS for an interactive re-check.
+Physical remote navigation, accessibility, and physical devices remain unverified.
 
 The skybox's black triangles were caused by vertex attribute arrays left enabled
 by the 2D renderer. Those arrays referenced a four-vertex UI buffer while the

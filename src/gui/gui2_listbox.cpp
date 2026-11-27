@@ -41,6 +41,41 @@ GuiListbox* GuiListbox::scrollTo(int index)
     return this;
 }
 
+bool GuiListbox::moveRemoteSelection(int direction)
+{
+    if (entries.empty())
+        return false;
+    int index = std::clamp(remote_index, 0, entryCount() - 1);
+    if (direction && remote_index >= 0 && remote_index < entryCount())
+    {
+        index += direction;
+        if (index < 0 || index >= entryCount())
+            return false;
+    }
+    remote_index = index;
+    scroll->setRange(0, entryCount() * button_height)->setValueSize(rect.size.y);
+    if (index * button_height < scroll->getValue())
+        scroll->setValue(index * button_height);
+    else if ((index + 1) * button_height > scroll->getValue() + rect.size.y)
+        scroll->setValue((index + 1) * button_height - rect.size.y);
+    return true;
+}
+
+void GuiListbox::activateRemoteSelection()
+{
+    if (moveRemoteSelection(0))
+    {
+        setSelectionIndex(remote_index);
+        callback();
+    }
+}
+
+sp::Rect GuiListbox::getRemoteSelectionRect() const
+{
+    return sp::Rect(rect.position + glm::vec2(0, remote_index * button_height - scroll->getValue()),
+        {rect.size.x - (scroll->isVisible() ? scroll->getRect().size.x : 0), button_height});
+}
+
 void GuiListbox::onDraw(sp::RenderTarget& renderer)
 {
     hover = false;

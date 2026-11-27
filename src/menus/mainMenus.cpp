@@ -23,6 +23,9 @@
 
 MainMenu::MainMenu()
 {
+#ifdef EE_TVOS
+    enableRemoteNavigation("START_CLIENT");
+#endif
     constexpr float logo_size = 256;
     constexpr float logo_size_y = 256;
     constexpr float logo_size_x = 1024;

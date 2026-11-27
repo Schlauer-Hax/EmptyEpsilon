@@ -16,6 +16,9 @@
 JoinServerScreen::JoinServerScreen(const ServerScanner::ServerInfo& target)
 : target(target)
 {
+#ifdef EE_TVOS
+    enableRemoteNavigation("PASSWORD_ENTRY", "BTN_CANCEL");
+#endif
     status_label = new GuiLabel(this, "STATUS", tr("connectserver", "Connecting..."), 30);
     status_label->setPosition(0, 300, sp::Alignment::TopCenter)->setSize(0, 50);
     (new GuiButton(this, "BTN_CANCEL", tr("button", "Cancel"), [this]() {
